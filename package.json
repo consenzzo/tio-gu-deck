@@ -1,6 +1,6 @@
 {
   "name": "tio-gu-deck",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Transforme iPad ou celular em um Stream Deck para o PC Windows, pela rede local.",
   "scripts": {
     "start": "node server.js",

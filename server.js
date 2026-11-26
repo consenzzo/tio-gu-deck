@@ -1007,7 +1007,8 @@ const server = http.createServer(async (req, res) => {
   // Informações do servidor: nome, versão, endereços para abrir no iPad
   if (url === '/api/info') {
     const pkg = (() => { try { return require('./package.json'); } catch { return {}; } })();
-    return json(res, { name: APP_NAME, version: pkg.version || null, port: PORT, lan: lanAddresses(), dataDir: DATA_DIR });
+    refreshPrimaryIp().then(() => json(res, { name: APP_NAME, version: pkg.version || null, port: PORT, lan: lanAddresses(), dataDir: DATA_DIR }));
+    return;
   }
 
   // API: config
@@ -1140,6 +1141,28 @@ wss.on('connection', (ws, req) => {
 });
 
 /* Endereços IPv4 da rede local (para mostrar "abra isto no iPad"). */
+/* O IP certo é o da placa que o Windows usa para sair para a rede (a do
+   roteador/Wi-Fi). Descobrimos qual é "conectando" um socket UDP a um IP
+   externo: isso NÃO envia nenhum pacote, só pede ao sistema a rota e devolve
+   o endereço local usado. Placas virtuais (VirtualBox 192.168.56.x, Hyper-V,
+   WSL, VPN…) ficam por último, marcadas como `virtual`. */
+let primaryIp = null;
+function refreshPrimaryIp() {
+  return new Promise(resolve => {
+    try {
+      const s = require('dgram').createSocket('udp4');
+      const done = ip => { try { s.close(); } catch {} if (ip) primaryIp = ip; resolve(primaryIp); };
+      s.on('error', () => done(null));
+      s.connect(53, '8.8.8.8', () => { try { done(s.address().address); } catch { done(null); } });
+      setTimeout(() => done(null), 1500);
+    } catch { resolve(primaryIp); }
+  });
+}
+refreshPrimaryIp();
+setInterval(refreshPrimaryIp, 30000).unref();
+
+const VIRTUAL_NAME = /vEthernet|VirtualBox|VMware|WSL|Hyper-V|Loopback|docker|Host-Only|Radmin|Hamachi|ZeroTier|Tailscale|TAP|VPN/i;
+const VIRTUAL_NET  = /^(192\.168\.56\.|192\.168\.99\.|172\.(1[6-9]|2\d|3[01])\.)/;   // VirtualBox, docker-machine, Hyper-V/WSL/Docker
 function lanAddresses() {
   const out = [];
   const ifs = require('os').networkInterfaces();
@@ -1147,10 +1170,13 @@ function lanAddresses() {
     for (const a of list || []) {
       if (a.family !== 'IPv4' && a.family !== 4) continue;
       if (a.internal || a.address.startsWith('169.254.')) continue;
-      if (/vEthernet|VirtualBox|VMware|WSL|Hyper-V|Loopback|docker/i.test(name)) continue;
-      out.push({ name, address: a.address, url: `http://${a.address}:${PORT}` });
+      const primary = a.address === primaryIp;
+      const virtual = !primary && (VIRTUAL_NAME.test(name) || VIRTUAL_NET.test(a.address));
+      out.push({ name, address: a.address, url: `http://${a.address}:${PORT}`, primary, virtual });
     }
   }
+  // Principal primeiro, depois as "reais", virtuais por último
+  out.sort((x, y) => (y.primary - x.primary) || (x.virtual - y.virtual));
   return out;
 }
 function openInBrowser(url) {
@@ -1171,12 +1197,13 @@ server.on('error', err => {
   process.exit(1);
 });
 
-server.listen(PORT, '0.0.0.0', () => {
+server.listen(PORT, '0.0.0.0', async () => {
+  await refreshPrimaryIp();
   const pkg = (() => { try { return require('./package.json'); } catch { return {}; } })();
   console.log(`\n${APP_NAME} ${pkg.version || ''} rodando — feche esta janela para desligar.\n`);
   console.log(`  Editor (neste PC):  http://localhost:${PORT}/editor`);
   const lan = lanAddresses();
-  if (lan.length) lan.forEach(a => console.log(`  No iPad/celular:    ${a.url}`));
+  if (lan.length) lan.forEach((a, i) => console.log(`  ${i === 0 ? 'No iPad/celular:   ' : '  (outra placa)    '} ${a.url}${a.virtual ? '  (placa virtual — provavelmente não é esta)' : ''}`));
   else console.log(`  No iPad/celular:    http://<IP-deste-PC>:${PORT}`);
   console.log(`  Dados salvos em:    ${DATA_DIR}\n`);
   // Na primeira vez abre direto a tela "Conectar iPad" (endereço + QR code)

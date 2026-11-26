@@ -745,6 +745,7 @@
           <li>Deixe o iPad/celular na <b>mesma rede Wi-Fi</b> deste PC.</li>
           <li>Aponte a <b>câmera</b> para o QR code, ou digite o endereço no <b>Safari</b>/Chrome.</li>
           <li>No Safari: <b>Compartilhar → Adicionar à Tela de Início</b> para abrir como app em tela cheia.</li>
+          <li>Se o Safari disser <b>"Esta Conexão Não É Privada"</b>, toque em <b>Mostrar Endereço IP</b> — é normal na rede de casa.</li>
           <li>A tela fica <b>sempre ligada</b> depois do primeiro toque nos botões.</li>
         </ol>
         <div class="cn-help">Não abriu? Confira se a rede do Windows está como <b>Privada</b> e se o Tio Gu Deck está liberado no Firewall.</div>
@@ -925,7 +926,7 @@ function renderConnect() {
   urlEl.textContent = cur.url.replace('http://', '');
   qr.innerHTML = `<img alt="QR code de ${escapeAttr(cur.url)}" src="/api/qr?text=${encodeURIComponent(cur.url)}" />`;
   others.innerHTML = list.length > 1
-    ? 'Outras redes deste PC: ' + list.map((a, i) => i === connectIdx ? '' : `<button onclick="connectIdx=${i}; renderConnect()" title="${escapeAttr(a.name)}">${escapeHtml(a.address)}</button>`).join('')
+    ? 'Não abriu? Tente outro endereço deste PC: ' + list.map((a, i) => i === connectIdx ? '' : `<button onclick="connectIdx=${i}; renderConnect()" title="${escapeAttr(a.name)}">${escapeHtml(a.address)}${a.virtual ? ' (virtual)' : ''}</button>`).join('')
     : '';
   document.getElementById('cnVersion').textContent = `${serverInfo.name || 'Tio Gu Deck'} ${serverInfo.version ? 'v' + serverInfo.version : ''}`;
 }
@@ -943,7 +944,7 @@ async function loadInfo() {
     const box = document.getElementById('lanUrls');
     const list = (info.lan || []);
     box.innerHTML = list.length
-      ? list.map(a => `<button class="lan-url" title="Clique para copiar (${escapeAttr(a.name)})" onclick="navigator.clipboard && navigator.clipboard.writeText('${a.url}').then(() => toast('Endereço copiado'))">${escapeHtml(a.url.replace('http://', ''))}</button>`).join('')
+      ? list.filter((a, i) => i === 0 || !a.virtual).map(a => `<button class="lan-url" title="Clique para copiar (${escapeAttr(a.name)})" onclick="navigator.clipboard && navigator.clipboard.writeText('${a.url}').then(() => toast('Endereço copiado'))">${escapeHtml(a.url.replace('http://', ''))}</button>`).join('')
       : `<div style="font-size:12px; color:var(--warn);">Sem rede local detectada — conecte o PC ao Wi-Fi/cabo.</div>`;
     document.getElementById('appVersion').textContent = `${info.name || 'Tio Gu Deck'} ${info.version ? 'v' + info.version : ''}`;
   } catch { /* servidor antigo sem /api/info */ document.getElementById('lanInfo').hidden = true; }

@@ -33,6 +33,8 @@ Não precisa instalar Node.js nem rodar nenhum comando: tudo já vem dentro do i
 - **No iPad/celular:** no editor, clique em **📱 Conectar iPad**. Aparece o endereço (algo como `192.168.0.10:3000`)
   e um **QR code**: aponte a câmera do iPad/celular e pronto. Na primeira vez essa tela abre sozinha.
   No Safari, toque em **Compartilhar → Adicionar à Tela de Início** para virar um app de tela cheia.
+  Se o Safari mostrar **"Esta Conexão Não É Privada"** (Retransmissão Privada do iCloud), toque em **Mostrar Endereço IP**:
+  é normal para endereços da rede de casa.
 - **Tela sempre ligada:** depois do primeiro toque nos botões, o iPad/celular não apaga a tela enquanto o deck
   estiver aberto (indicador **☀ tela ligada** no rodapé; toque nele para desligar). Se o seu aparelho insistir em
   apagar, ajuste em Ajustes → Tela e Brilho → Bloqueio Automático → Nunca.
