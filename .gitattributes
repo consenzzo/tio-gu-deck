@@ -1,0 +1,20 @@
+# Normalização de line-endings
+* text=auto eol=lf
+
+# Scripts Windows mantêm CRLF
+*.ps1     text eol=crlf
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+*.iss     text eol=crlf
+
+# Binários
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.ico     binary
+*.pdf     binary
+*.zip     binary
+*.ico     binary
+*.mp3     binary
+*.mp4     binary

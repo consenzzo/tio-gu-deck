@@ -1,0 +1,100 @@
+# ============================================================
+# Node.js
+# ============================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ============================================================
+# Environment / segredos
+# ============================================================
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+*.pem
+*.key
+*.crt
+secrets.json
+shell-allowlist.json
+
+# ============================================================
+# Backups e temporários
+# ============================================================
+*.bak
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+config.json.bak
+
+# ============================================================
+# Logs
+# ============================================================
+logs/
+*.log
+
+# ============================================================
+# Sistema operacional
+# ============================================================
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+.directory
+.Trash-*
+
+# ============================================================
+# Editores / IDEs
+# ============================================================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.qodo/
+
+# ============================================================
+# Coverage / testes
+# ============================================================
+coverage/
+.nyc_output/
+*.lcov
+
+# ============================================================
+# Build / dist
+# ============================================================
+dist/
+build/
+out/
+
+# ============================================================
+# Dados pessoais do usuário (ficam em %APPDATA%\TioGuDeck no app
+# instalado). Na pasta do código só valem para instalação manual antiga.
+# O repositório distribui config.example.json.
+# ============================================================
+config.json
+icons/
+
+# ============================================================
+# Instalador (gerado pelo build)
+# ============================================================
+installer/out/
+installer/build/

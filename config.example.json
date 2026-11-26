@@ -1,0 +1,669 @@
+{
+  "grid": {
+    "cols": 5,
+    "rows": 3
+  },
+  "pages": [
+    {
+      "id": "inicio",
+      "name": "Início",
+      "icon": "🏠",
+      "grid": {
+        "cols": 4,
+        "rows": 2
+      },
+      "layout": {
+        "model": "sd-plus",
+        "uniform": true
+      },
+      "buttons": [
+        {
+          "uid": "ex_001",
+          "icon": "",
+          "label": "Relógio",
+          "variant": "visor",
+          "source": "clock",
+          "style": "analog",
+          "payload": {
+            "action": "widget",
+            "widget": "system"
+          }
+        },
+        {
+          "uid": "ex_002",
+          "icon": "",
+          "label": "CPU",
+          "variant": "visor",
+          "source": "cpu",
+          "style": "gauge",
+          "payload": {
+            "action": "widget",
+            "widget": "system"
+          }
+        },
+        {
+          "uid": "ex_003",
+          "icon": "",
+          "label": "RAM",
+          "variant": "visor",
+          "source": "ram",
+          "style": "gauge",
+          "payload": {
+            "action": "widget",
+            "widget": "system"
+          }
+        },
+        {
+          "uid": "ex_004",
+          "icon": "🎙️",
+          "label": "Microfone",
+          "hint": "liga/desliga",
+          "variant": "toggle",
+          "payload": {
+            "action": "mic",
+            "mode": "toggle"
+          }
+        },
+        {
+          "uid": "ex_005",
+          "icon": "📸",
+          "label": "Print",
+          "hint": "Win+Shift+S",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "command",
+              "shift",
+              "s"
+            ]
+          }
+        },
+        {
+          "uid": "ex_006",
+          "icon": "🖥️",
+          "label": "Área de trabalho",
+          "hint": "Win+D",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "command",
+              "d"
+            ]
+          }
+        },
+        {
+          "uid": "ex_007",
+          "icon": "🔒",
+          "label": "Bloquear PC",
+          "hint": "Win+L",
+          "critical": true,
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "command",
+              "l"
+            ]
+          }
+        },
+        {
+          "uid": "ex_008",
+          "icon": "🌐",
+          "label": "Navegador",
+          "hint": "abre o Chrome",
+          "payload": {
+            "action": "launch",
+            "target": "chrome"
+          }
+        }
+      ],
+      "dock": false,
+      "dockButtons": [],
+      "bottomDock": true,
+      "bottomDockRows": 1,
+      "bottomDockCols": 4,
+      "bottomButtons": [
+        {
+          "uid": "ex_009",
+          "icon": "🔊",
+          "label": "Volume",
+          "hint": "",
+          "variant": "encoder",
+          "min": 0,
+          "max": 100,
+          "default": 50,
+          "unit": "%",
+          "bind": {
+            "kind": "system_volume"
+          },
+          "payload": {
+            "action": "control_value"
+          }
+        },
+        {
+          "uid": "ex_00a",
+          "icon": "🎙️",
+          "label": "Mic",
+          "hint": "",
+          "variant": "encoder",
+          "min": 0,
+          "max": 100,
+          "default": 50,
+          "unit": "%",
+          "bind": {
+            "kind": "mic_volume"
+          },
+          "payload": {
+            "action": "control_value"
+          }
+        },
+        {
+          "uid": "ex_00b",
+          "icon": "☀️",
+          "label": "Brilho",
+          "hint": "",
+          "variant": "encoder",
+          "min": 0,
+          "max": 100,
+          "default": 50,
+          "unit": "%",
+          "bind": {
+            "kind": "brightness"
+          },
+          "payload": {
+            "action": "control_value"
+          }
+        },
+        {
+          "uid": "ex_00c",
+          "icon": "⏯️",
+          "label": "Play/Pause",
+          "hint": "",
+          "payload": {
+            "action": "press_key",
+            "key": "audio_play"
+          }
+        }
+      ]
+    },
+    {
+      "id": "win",
+      "name": "Windows",
+      "icon": "🪟",
+      "grid": {
+        "cols": 5,
+        "rows": 3
+      },
+      "layout": {
+        "model": "sd-mk2",
+        "uniform": true
+      },
+      "buttons": [
+        {
+          "icon": "📸",
+          "label": "Print",
+          "hint": "PrtSc",
+          "payload": {
+            "action": "press_key",
+            "key": "printscreen"
+          },
+          "critical": false,
+          "uid": "ex_00d"
+        },
+        {
+          "icon": "✂️",
+          "label": "Snip",
+          "hint": "Win+Shift+S",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "command",
+              "shift",
+              "s"
+            ]
+          },
+          "uid": "ex_00e"
+        },
+        {
+          "icon": "🖥️",
+          "label": "Mostrar Área",
+          "hint": "Win+D",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "command",
+              "d"
+            ]
+          },
+          "critical": false,
+          "uid": "ex_00f"
+        },
+        {
+          "icon": "🔒",
+          "label": "Bloquear PC",
+          "hint": "Win+L",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "command",
+              "l"
+            ]
+          },
+          "critical": true,
+          "uid": "ex_00g"
+        },
+        {
+          "icon": "📁",
+          "label": "Explorer",
+          "hint": "Win+E",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "command",
+              "e"
+            ]
+          },
+          "uid": "ex_00h"
+        },
+        {
+          "icon": "⚙️",
+          "label": "Configurações",
+          "hint": "Win+I",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "command",
+              "i"
+            ]
+          },
+          "uid": "ex_00i"
+        },
+        {
+          "icon": "🗂️",
+          "label": "Task View",
+          "hint": "Win+Tab",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "command",
+              "tab"
+            ]
+          },
+          "uid": "ex_00j"
+        },
+        {
+          "icon": "📋",
+          "label": "Clipboard Hist.",
+          "hint": "Win+V",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "command",
+              "v"
+            ]
+          },
+          "uid": "ex_00k"
+        },
+        {
+          "icon": "◀️",
+          "label": "Desktop Esq.",
+          "hint": "Win+Ctrl+←",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "command",
+              "control",
+              "left"
+            ]
+          },
+          "uid": "ex_00l"
+        },
+        {
+          "icon": "▶️",
+          "label": "Desktop Dir.",
+          "hint": "Win+Ctrl+→",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "command",
+              "control",
+              "right"
+            ]
+          },
+          "uid": "ex_00m"
+        },
+        {
+          "icon": "💥",
+          "label": "Task Manager",
+          "hint": "Ctrl+Shift+Esc",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "control",
+              "shift",
+              "escape"
+            ]
+          },
+          "critical": false,
+          "uid": "ex_00n"
+        },
+        {
+          "icon": "🌐",
+          "label": "Chrome",
+          "hint": "launch",
+          "payload": {
+            "action": "launch",
+            "target": "chrome"
+          },
+          "uid": "ex_00o"
+        }
+      ],
+      "dockButtons": [],
+      "bottomButtons": [],
+      "dock": false,
+      "bottomDock": false
+    },
+    {
+      "id": "obs",
+      "name": "OBS",
+      "icon": "🎬",
+      "grid": {
+        "cols": 5,
+        "rows": 3
+      },
+      "layout": {
+        "model": "sd-mk2",
+        "uniform": true
+      },
+      "buttons": [
+        {
+          "icon": "🎥",
+          "label": "Cena 1",
+          "hint": "F13",
+          "payload": {
+            "action": "press_key",
+            "key": "f13"
+          },
+          "uid": "ex_00p"
+        },
+        {
+          "icon": "🎥",
+          "label": "Cena 2",
+          "hint": "F14",
+          "payload": {
+            "action": "press_key",
+            "key": "f14"
+          },
+          "uid": "ex_00q"
+        },
+        {
+          "icon": "🎥",
+          "label": "Cena 3",
+          "hint": "F15",
+          "payload": {
+            "action": "press_key",
+            "key": "f15"
+          },
+          "uid": "ex_00r"
+        },
+        {
+          "icon": "🎥",
+          "label": "Cena 4",
+          "hint": "F16",
+          "payload": {
+            "action": "press_key",
+            "key": "f16"
+          },
+          "uid": "ex_00s"
+        },
+        {
+          "icon": "⏺️",
+          "label": "Rec Start/Stop",
+          "hint": "F17",
+          "payload": {
+            "action": "press_key",
+            "key": "f17"
+          },
+          "uid": "ex_00t"
+        },
+        {
+          "icon": "⏸️",
+          "label": "Pausar Rec",
+          "hint": "F18",
+          "payload": {
+            "action": "press_key",
+            "key": "f18"
+          },
+          "uid": "ex_00u"
+        },
+        {
+          "icon": "🔴",
+          "label": "Live On/Off",
+          "hint": "F24",
+          "payload": {
+            "action": "press_key",
+            "key": "f24",
+            "window": "obs64"
+          },
+          "critical": true,
+          "uid": "ex_00v"
+        },
+        {
+          "icon": "🎙️",
+          "label": "Mute Mic",
+          "hint": "F20",
+          "payload": {
+            "action": "press_key",
+            "key": "f20"
+          },
+          "uid": "ex_00w"
+        },
+        {
+          "icon": "📼",
+          "label": "Replay Buffer",
+          "hint": "F21",
+          "payload": {
+            "action": "press_key",
+            "key": "f21"
+          },
+          "uid": "ex_00x"
+        },
+        {
+          "icon": "💾",
+          "label": "Salvar Replay",
+          "hint": "F22",
+          "payload": {
+            "action": "press_key",
+            "key": "f22"
+          },
+          "uid": "ex_00y"
+        },
+        {
+          "icon": "🎬",
+          "label": "Studio Mode",
+          "hint": "F23",
+          "payload": {
+            "action": "press_key",
+            "key": "f23"
+          },
+          "uid": "ex_00z"
+        },
+        {
+          "icon": "🔄",
+          "label": "Transição",
+          "hint": "F24",
+          "payload": {
+            "action": "press_key",
+            "key": "f24"
+          },
+          "uid": "ex_010"
+        }
+      ],
+      "dockButtons": [],
+      "bottomButtons": [],
+      "dock": false,
+      "bottomDock": false
+    },
+    {
+      "id": "midia",
+      "name": "Mídia",
+      "icon": "🎧",
+      "grid": {
+        "cols": 5,
+        "rows": 3
+      },
+      "layout": {
+        "model": "sd-mk2",
+        "uniform": true
+      },
+      "buttons": [
+        {
+          "icon": "⏮️",
+          "label": "Anterior",
+          "hint": "",
+          "payload": {
+            "action": "press_key",
+            "key": "audio_prev"
+          },
+          "uid": "ex_011"
+        },
+        {
+          "icon": "⏯️",
+          "label": "Play/Pause",
+          "hint": "",
+          "payload": {
+            "action": "press_key",
+            "key": "audio_play"
+          },
+          "uid": "ex_012"
+        },
+        {
+          "icon": "⏭️",
+          "label": "Próxima",
+          "hint": "",
+          "payload": {
+            "action": "press_key",
+            "key": "audio_next"
+          },
+          "uid": "ex_013"
+        },
+        {
+          "icon": "❤️",
+          "label": "Curtir",
+          "hint": "Alt+Shift+B",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "alt",
+              "shift",
+              "b"
+            ]
+          },
+          "uid": "ex_014"
+        },
+        {
+          "icon": "🔉",
+          "label": "Vol −",
+          "hint": "",
+          "payload": {
+            "action": "press_key",
+            "key": "audio_vol_down"
+          },
+          "critical": false,
+          "uid": "ex_015"
+        },
+        {
+          "icon": "🔊",
+          "label": "Vol +",
+          "hint": "",
+          "payload": {
+            "action": "press_key",
+            "key": "audio_vol_up"
+          },
+          "uid": "ex_016"
+        },
+        {
+          "icon": "🔇",
+          "label": "Mute",
+          "hint": "sistema",
+          "payload": {
+            "action": "press_key",
+            "key": "audio_mute"
+          },
+          "uid": "ex_017"
+        },
+        {
+          "icon": "🔀",
+          "label": "Shuffle",
+          "hint": "Ctrl+S",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "control",
+              "s"
+            ]
+          },
+          "uid": "ex_018"
+        },
+        {
+          "icon": "🔁",
+          "label": "Repeat",
+          "hint": "Ctrl+R",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "control",
+              "r"
+            ]
+          },
+          "uid": "ex_019"
+        },
+        {
+          "icon": "🔍",
+          "label": "Buscar",
+          "hint": "Ctrl+L",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "control",
+              "l"
+            ]
+          },
+          "uid": "ex_01a"
+        },
+        {
+          "icon": "🏠",
+          "label": "Home",
+          "hint": "Alt+Shift+H",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "alt",
+              "shift",
+              "h"
+            ]
+          },
+          "uid": "ex_01b"
+        },
+        {
+          "icon": "📚",
+          "label": "Biblioteca",
+          "hint": "Ctrl+Shift+L",
+          "payload": {
+            "action": "shortcut",
+            "keys": [
+              "control",
+              "shift",
+              "l"
+            ]
+          },
+          "uid": "ex_01c"
+        }
+      ],
+      "dockButtons": [],
+      "bottomButtons": [],
+      "dock": false,
+      "bottomDock": false
+    }
+  ],
+  "deckModels": []
+}

@@ -1,0 +1,30 @@
+{
+  "name": "tio-gu-deck",
+  "version": "1.0.0",
+  "description": "Transforme iPad ou celular em um Stream Deck para o PC Windows, pela rede local.",
+  "scripts": {
+    "start": "node server.js",
+    "start:open": "node server.js --open",
+    "check": "node --check server.js"
+  },
+  "dependencies": {
+    "qrcode-generator": "^1.4.4",
+    "ws": "^8.18.0"
+  },
+  "keywords": [
+    "stream-deck",
+    "ipad",
+    "macro",
+    "obs",
+    "windows",
+    "websocket"
+  ],
+  "author": "Gustavo (Tio Gu Trades)",
+  "license": "ISC",
+  "productName": "Tio Gu Deck",
+  "private": true,
+  "engines": {
+    "node": ">=18.15"
+  },
+  "main": "server.js"
+}
