@@ -5,6 +5,19 @@ Botões de atalho, abrir programas, controlar OBS, música, microfone e volume, 
 medidores ao vivo de CPU, RAM, GPU e temperatura, e relógio analógico. Tudo montado num editor
 visual, no formato de decks conhecidos (Mini, MK.2, XL, Stream Deck +, Loupedeck Live…) ou do seu jeito.
 
+<p align="center">
+  <a href="https://github.com/consenzzo/tio-gu-deck/releases/latest"><img alt="Baixar" src="https://img.shields.io/github/v/release/consenzzo/tio-gu-deck?label=baixar&color=4f8cff"></a>
+  <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4">
+  <img alt="Licença ISC" src="https://img.shields.io/badge/licen%C3%A7a-ISC-green">
+  <a href="CONTRIBUTING.md"><img alt="Contribuições bem-vindas" src="https://img.shields.io/badge/contribui%C3%A7%C3%B5es-bem--vindas-ff7a3d"></a>
+</p>
+
+![Tio Gu Deck no iPad: relógio analógico, medidores de CPU e RAM, atalhos e knobs de volume](docs/screenshots/deck-ipad.png)
+
+| Editor no PC | Modelos de deck | Conectar o iPad |
+|---|---|---|
+| ![Editor visual](docs/screenshots/editor.png) | ![Assistente de modelos](docs/screenshots/modelos.png) | ![Tela Conectar iPad com QR code](docs/screenshots/conectar.png) |
+
 > Projeto independente, sem relação com a Elgato/Corsair. "Stream Deck" é marca da Elgato;
 > os nomes dos aparelhos aparecem só para indicar o formato do layout.
 
@@ -12,7 +25,7 @@ visual, no formato de decks conhecidos (Mini, MK.2, XL, Stream Deck +, Loupedeck
 
 ## Instalar (usuário)
 
-1. Baixe na página de **[Releases](../../releases)** o arquivo `TioGuDeck-Setup-<versão>.exe`.
+1. Baixe na página de **[Releases](https://github.com/consenzzo/tio-gu-deck/releases/latest)** o arquivo `TioGuDeck-Setup-<versão>.exe`.
 2. Execute e siga o instalador. Se o Windows mostrar *"O Windows protegeu o computador"* (SmartScreen),
    clique em **Mais informações → Executar assim mesmo**. Isso acontece porque o instalador ainda não
    tem assinatura digital.
@@ -86,6 +99,15 @@ npm start            # ou: npm run start:open  (abre o editor no navegador)
   A Release com os dois arquivos é criada sozinha.
 - **Local (Windows):** instale o [Inno Setup 6](https://jrsoftware.org/isinfo.php) e rode
   `powershell -ExecutionPolicy Bypass -File installer\build.ps1`. Os arquivos saem em `installer\out\`.
+
+## Como contribuir
+
+O Tio Gu Deck é aberto pra comunidade melhorar. Qualquer ajuda conta:
+
+- 🐞 **Achou um problema?** Abra uma [Issue de bug](https://github.com/consenzzo/tio-gu-deck/issues/new?template=bug.yml).
+- 💡 **Tem uma ideia?** Abra uma [sugestão](https://github.com/consenzzo/tio-gu-deck/issues/new?template=sugestao.yml).
+- 🛠️ **Quer programar?** Faça um fork, crie uma branch e mande um Pull Request. O passo a passo está no [CONTRIBUTING.md](CONTRIBUTING.md).
+- ⭐ **Curtiu?** Deixe uma estrela no repositório. Isso ajuda outras pessoas a encontrarem o projeto.
 
 ## Licença
 ISC. Veja [LICENSE](LICENSE).

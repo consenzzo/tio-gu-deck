@@ -1,0 +1,28 @@
+name: 💡 Sugerir uma ideia
+description: Nova função, novo modelo de deck, integração ou melhoria
+labels: ["sugestão"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Que problema isso resolve?
+      description: Conte o que você está tentando fazer hoje e por que é difícil.
+    validations:
+      required: true
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Como você imagina que funcionaria?
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Exemplos ou referências
+      description: Prints, vídeos, outro app que já faz isso…
+  - type: checkboxes
+    id: ajuda
+    attributes:
+      label: Quer ajudar a fazer?
+      options:
+        - label: Topo tentar implementar e mandar um Pull Request

@@ -1,0 +1,54 @@
+name: 🐞 Relatar um problema
+description: Algo não funciona como deveria
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Valeu por avisar! Quanto mais detalhe, mais rápido dá pra corrigir.
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o problema e, se possível, os passos para repetir.
+      placeholder: "1. Abri o editor\n2. Cliquei em...\n3. Apareceu..."
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava que acontecesse?
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do Tio Gu Deck
+      description: Aparece no rodapé da barra esquerda do editor.
+      placeholder: "1.0.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: instalacao
+    attributes:
+      label: Como você instalou?
+      options:
+        - Instalador (Setup .exe)
+        - Versão portátil (.zip)
+        - Código-fonte (npm start)
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows
+      placeholder: "Windows 11 23H2"
+  - type: input
+    id: aparelho
+    attributes:
+      label: Aparelho e navegador do deck
+      placeholder: "iPad 9ª geração, Safari / Android, Chrome"
+  - type: textarea
+    id: prints
+    attributes:
+      label: Prints ou mensagens de erro
+      description: Pode arrastar imagens aqui. Se tiver, copie também o que aparece na janela "Tio Gu Deck".
